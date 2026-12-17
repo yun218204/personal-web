@@ -42,6 +42,29 @@ const projects = [
     ],
   },
   // 未來新增作品時，在這裡增加同樣格式的作品資料即可。
+  {
+    "id": "yuns-gallery",
+    "label": "Personal Project",
+    "title": "Yun's Gallery",
+    "subtitle": "用 3D 展廳呈現攝影作品",
+    "introduction": "因為喜歡攝影，我想讓作品不只停留在相簿裡。於是打造一座可以自由走逛的 3D 虛擬畫廊，讓每一張照片都像掛在展廳裡，邀請大家用自己的步調觀看。",
+    "technologies": [
+      "React",
+      "Three.js",
+      "Supabase",
+      "Netlify"
+    ],
+    "slides": [
+      {
+        "title": "A room for looking",
+        "imageName": "01-yuns-gallery.png",
+        "description": "一座可以自由參觀的個人 3D 畫廊。",
+        "problem": "比起單純滑動相簿，希望攝影作品能被放進一個有空間感的場景，讓觀看也成為體驗。",
+        "technology": "以 React 與 Three.js 打造互動畫廊，使用 Supabase 管理展覽與作品，並部署於 Netlify。"
+      }
+    ]
+  },
+
 ];
 
 function ProjectCard({ project }) {
@@ -110,14 +133,14 @@ export default function TravelPlannerShowcase() {
       </section>
 
       <section className="travel-showcase">
-        {projects.map((project) => (
+        {projects.map((project, projectIndex) => (
           <div className="project-entry" key={project.id}>
             <div className="travel-showcase-heading">
               <div>
                 <p className="travel-showcase-eyebrow">{project.label}</p>
                 <h2>
                   {project.title}
-                  <span className="travel-showcase-project-number">01</span>
+                  <span className="travel-showcase-project-number">{String(projectIndex + 1).padStart(2, "0")}</span>
                 </h2>
                 <p className="travel-showcase-subtitle">{project.subtitle}</p>
               </div>
